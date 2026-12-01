@@ -23,9 +23,17 @@
     return { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m };
   }
 
+  /* Microsoft Clarity needs to be told about consent before it can link one page view to the next.
+     The call is queued here and read by Clarity when Tag Manager loads it. */
+  function tellClarity(c) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', { ad_Storage: c.marketing ? 'granted' : 'denied', analytics_Storage: 'granted' });
+  }
+
   function loadTags() {
     if (loaded || !choice || !(choice.analytics || choice.marketing)) return;
     loaded = true;
+    if (choice.analytics) tellClarity(choice);
     window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     var s = document.createElement('script');
     s.async = true;
