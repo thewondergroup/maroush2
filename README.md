@@ -17,3 +17,9 @@ editing these files by hand:
     python3 build.py            (in a copy of src/, see that repo)
     python3 src/make_refined.py
     python3 src/make_live.py ../maroush2
+
+## Before the domain is switched
+
+The 150 blog photos and the allergen menu PDF still load from the live site's own `wp-content/uploads` folder.
+They work today, but they disappear when maroush.com stops being the WordPress site. Copy that folder across to the
+same paths here first. The full list is in `content/live_files_to_mirror.txt` in the `thewondergroup/maroush` repo.
