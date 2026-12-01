@@ -3,9 +3,17 @@
 The refined design for maroush.com: the look and layout of the current site, tidied up and made slicker.
 Plain HTML, CSS and JavaScript, ready to serve from GitHub Pages or any web host.
 
-- Pages are the `.html` files in this folder; `index.html` is the homepage.
-- Styles, scripts, photos, films, fonts and menu PDFs are in `assets/`.
-- The look lives in `assets/refined.css` (loaded after `site.css` and `classic.css`).
+Every page sits at the same address as on the live maroush.com, so existing links and search results keep working:
+`/about/`, `/restaurants/maroush-at-crockers-folly/`, `/menu/`, `/catering/`, `/contact/` and so on.
+Each address is a folder with an `index.html` inside. Links are relative, so the site works at the domain root
+and in a GitHub Pages sub-folder alike.
 
-The pages are generated in the `thewondergroup/maroush` repo (`src/build.py`, then `src/make_refined.py`)
-and copied here, so make content changes there and re-copy rather than editing these files by hand.
+- Styles, scripts, photos, films, fonts and menu PDFs are in `assets/`.
+- `sitemap.xml` and `robots.txt` are generated for www.maroush.com.
+
+The pages are generated in the `thewondergroup/maroush` repo and copied here, so make changes there rather than
+editing these files by hand:
+
+    python3 build.py            (in a copy of src/, see that repo)
+    python3 src/make_refined.py
+    python3 src/make_live.py ../maroush2
