@@ -20,9 +20,9 @@ editing these files by hand:
 
 ## Before the domain is switched
 
-The 150 blog photos and the allergen menu PDF still load from the live site's own `wp-content/uploads` folder.
-They work today, but they disappear when maroush.com stops being the WordPress site. Copy that folder across to the
-same paths here first. The full list is in `content/live_files_to_mirror.txt` in the `thewondergroup/maroush` repo.
+The 150 blog photos still load from the live site's own `wp-content/uploads` folder. They work today, but they
+disappear when maroush.com stops being the WordPress site. Copy them across to the same paths here first.
+The full list is in `content/live_files_to_mirror.txt` in the `thewondergroup/maroush` repo.
 
 ### The allergen menu PDF and the QR codes
 
@@ -30,6 +30,9 @@ The QR codes in the restaurants open the allergen menu PDF at this exact address
 
     https://www.maroush.com/wp-content/uploads/2026/09/Maroush-Allergen-Calorie-Menu-Sep-26.pdf
 
-For them to keep working, the PDF has to sit in this repo at `wp-content/uploads/2026/09/Maroush-Allergen-Calorie-Menu-Sep-26.pdf`
-(same folders, same file name, same capital letters). The build never touches the `wp-content` folder.
-When the allergen menu changes, replace the file but keep the name, so the QR codes never need reprinting.
+The PDF is in this repo at the same path (`wp-content/uploads/2026/09/Maroush-Allergen-Calorie-Menu-Sep-26.pdf`),
+an exact copy of the live file, so the codes keep working after the switch. The source copy is in
+`content/live_files/` in the `thewondergroup/maroush` repo and the build puts it in place.
+
+When the allergen menu changes, replace the file but keep the same name and folders (capital letters included),
+so the QR codes never need reprinting.
