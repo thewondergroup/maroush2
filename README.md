@@ -34,5 +34,8 @@ The PDF is in this repo at the same path (`wp-content/uploads/2026/09/Maroush-Al
 an exact copy of the live file, so the codes keep working after the switch. The source copy is in
 `content/live_files/` in the `thewondergroup/maroush` repo and the build puts it in place.
 
+The wine list (`wp-content/uploads/2026/02/V2-Wine-List-Feb-2026.pdf`) and the cocktail menu
+(`wp-content/uploads/2024/07/Cocktail-menu-October-23-1.pdf`) are kept at their live addresses in the same way.
+
 When the allergen menu changes, replace the file but keep the same name and folders (capital letters included),
 so the QR codes never need reprinting.
